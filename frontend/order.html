@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru" data-app-version="4">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="zhkh-api-base" content="http://localhost:5000/api">
+  <meta name="description" content="Оформление заявки в службу поддержки ЖКХ: выберите услугу, укажите контакты, желаемую дату и время визита.">
+  <title>ЖКХ: Служба поддержки — Заявка</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script src="js/shared.js?v=4" defer></script>
+  <script src="js/api.js?v=4" defer></script>
+  <script src="js/order.js?v=4" defer></script>
+</head>
+<body class="page-order">
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html" aria-label="ЖКХ: Служба поддержки — на главную">Жкх: Служба поддержки</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html#services">Услуги</a></li>
+          <li><a href="order.html" aria-current="page">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="order-section" aria-labelledby="order-title">
+      <div class="order-card">
+        <h1 class="order-card__title" id="order-title">Заявка в ЖКХ</h1>
+
+        <div class="services-error" id="services-error" role="alert" hidden>
+          <p class="services-error__text">Не удалось загрузить список услуг. Проверьте, что backend запущен.</p>
+          <button class="button button--retry" id="services-retry" type="button">Повторить</button>
+        </div>
+
+        <form class="order-form" id="order-form" novalidate>
+          <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="service-id">Услуга</label>
+            <select class="form-control form-control--select" id="service-id" name="serviceId" required disabled aria-describedby="service-id-error">
+              <option value="">Загрузка услуг…</option>
+            </select>
+            <p class="form-field__error" id="service-id-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-row form-row--two">
+            <div class="form-field">
+              <label class="form-field__label" for="client-name">ФИО</label>
+              <input class="form-control" id="client-name" name="clientName" type="text" maxlength="100" autocomplete="name" placeholder="Иванов Иван" required aria-describedby="client-name-error">
+              <p class="form-field__error" id="client-name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="client-phone">Телефон</label>
+              <input class="form-control" id="client-phone" name="clientPhone" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="+7 (999) 123-45-67" required aria-describedby="client-phone-error">
+              <p class="form-field__error" id="client-phone-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-row form-row--two">
+            <div class="form-field">
+              <label class="form-field__label" for="order-date">Дата</label>
+              <input class="form-control form-control--date" id="order-date" name="orderDate" type="date" required aria-describedby="order-date-error">
+              <p class="form-field__error" id="order-date-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="order-time">Время</label>
+              <input class="form-control form-control--time" id="order-time" name="orderTime" type="text" inputmode="numeric" maxlength="5" placeholder="ЧЧ:ММ" autocomplete="off" required aria-describedby="order-time-error">
+              <p class="form-field__error" id="order-time-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="order-comment">Комментарий</label>
+            <textarea class="form-control form-control--textarea" id="order-comment" name="comment" rows="4" maxlength="500" placeholder="Опишите проблему или уточнения (необязательно)" aria-describedby="order-comment-error"></textarea>
+            <p class="form-field__error" id="order-comment-error" role="alert" hidden></p>
+          </div>
+
+          <div class="agreement-field">
+            <label class="agreement" for="agreement">
+              <input class="agreement__checkbox" id="agreement" name="agreement" type="checkbox" aria-describedby="agreement-error">
+              <span>принимаю условия соглашения</span>
+            </label>
+            <p class="form-field__error agreement-field__error" id="agreement-error" role="alert" hidden></p>
+          </div>
+
+          <button class="order-submit" id="order-submit" type="submit" disabled>Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <p class="site-footer__item">Связаться с нами</p>
+      <p class="site-footer__item">О компании</p>
+      <p class="site-footer__item site-footer__admin"><a href="admin.html">Админ-панель</a></p>
+      <p class="site-footer__item site-footer__email"><a href="mailto:Podstavniyemathci322@solo.com">Podstavniyemathci322@solo.com</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="toast__icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12.5L10 17.5L19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>
+    <p class="toast__text" id="toast-text"></p>
+    <button class="toast__close" id="toast-close" type="button" aria-label="Закрыть уведомление">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+</body>
+</html>

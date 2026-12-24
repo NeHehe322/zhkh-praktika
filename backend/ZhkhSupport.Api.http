@@ -1,0 +1,49 @@
+@ZhkhSupport.Api_HostAddress = http://localhost:5000
+@AdminKey = dev-admin-key
+
+GET {{ZhkhSupport.Api_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+GET {{ZhkhSupport.Api_HostAddress}}/api/services
+Accept: application/json
+
+###
+
+GET {{ZhkhSupport.Api_HostAddress}}/api/statuses
+Accept: application/json
+
+###
+
+GET {{ZhkhSupport.Api_HostAddress}}/api/orders?take=50&skip=0
+Accept: application/json
+X-Admin-Key: {{AdminKey}}
+
+###
+
+POST {{ZhkhSupport.Api_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "serviceId": 1,
+  "clientName": "Тестов Тест Тестович",
+  "clientPhone": "+7 (918) 111-22-33",
+  "orderDate": "2027-02-01T10:00:00",
+  "comment": "Тестовая заявка"
+}
+
+###
+
+PATCH {{ZhkhSupport.Api_HostAddress}}/api/orders/999/status
+Content-Type: application/json
+X-Admin-Key: {{AdminKey}}
+
+{
+  "statusId": 2
+}
+
+###
+
+DELETE {{ZhkhSupport.Api_HostAddress}}/api/orders/999
+X-Admin-Key: {{AdminKey}}

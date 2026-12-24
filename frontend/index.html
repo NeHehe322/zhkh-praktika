@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="zhkh-api-base" content="http://localhost:5000/api">
+  <meta name="description" content="Каталог услуг службы поддержки ЖКХ: аварийная служба, платные услуги, показания счётчиков и оформление договора.">
+  <title>ЖКХ: Служба поддержки — Каталог услуг</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script src="js/api.js?v=4" defer></script>
+  <script src="js/catalog.js?v=4" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html" aria-label="ЖКХ: Служба поддержки — на главную">Жкх: Служба поддержки</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="order.html">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 class="hero__title" id="hero-title">Свяжитесь с нами по любому вопросу</h1>
+        <a class="hero__button" href="#services">Подробнее</a>
+      </div>
+    </section>
+
+    <section class="catalog" id="services" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="catalog__toolbar">
+          <div class="catalog__heading">
+            <h2 class="catalog__title" id="catalog-title">Каталог услуг</h2>
+            <p class="catalog__count" id="catalog-count" role="status" aria-live="polite">Загрузка услуг…</p>
+          </div>
+
+          <div class="catalog__controls">
+            <label class="search" for="service-search">
+              <span class="visually-hidden">Поиск по услугам</span>
+              <input class="search__input" id="service-search" type="search" name="search" placeholder="Поиск по названию или категории" autocomplete="off" spellcheck="false" disabled>
+              <svg class="search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+                <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </label>
+            <div class="filters" id="category-filters" role="group" aria-label="Фильтр по категориям"></div>
+          </div>
+        </div>
+
+        <div class="catalog__error" id="catalog-error" hidden>
+          <p class="catalog__error-title">Не удалось загрузить каталог</p>
+          <p class="catalog__error-text">Проверьте, что backend запущен, и попробуйте ещё раз.</p>
+          <button class="button button--retry" id="retry-button" type="button">Повторить</button>
+        </div>
+
+        <div class="services-grid" id="services-grid" aria-busy="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <p class="site-footer__item">Связаться с нами</p>
+      <p class="site-footer__item">О компании</p>
+      <p class="site-footer__item site-footer__admin"><a href="admin.html">Админ-панель</a></p>
+      <p class="site-footer__item site-footer__email"><a href="mailto:Podstavniyemathci322@solo.com">Podstavniyemathci322@solo.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
